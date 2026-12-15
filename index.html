@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vexara | Calzado Urbano y Casual en México</title>
+  <meta name="description" content="Catálogo oficial de calzado Vexara. Diseño moderno, tallas MX disponibles y envíos seguros a todo México.">
+  <meta name="theme-color" content="#121212">
+  <link rel="manifest" href="manifest.json">
+  <style>
+    :root {
+      --bg: #fafafa;
+      --card: #ffffff;
+      --text: #121212;
+      --muted: #666666;
+      --accent: #0057FF;
+      --border: #e5e5e5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 20px; max-width: 1100px; margin: auto; }
+
+    /* Encabezado con Logo SVG */
+    header { text-align: center; padding: 24px 0; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+    .logo-header { display: inline-flex; align-items: center; gap: 12px; }
+    .logo-texto { font-size: 2rem; font-weight: 900; letter-spacing: 4px; }
+    .eslogan { color: var(--muted); font-size: 0.95rem; margin-top: 8px; }
+
+    /* Barra de Filtros */
+    .filtros-contenedor { background: var(--card); padding: 16px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 24px; }
+    .filtros-titulo { font-size: 0.9rem; font-weight: 700; margin-bottom: 10px; display: block; }
+    .filtros-botones { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filtro-btn { padding: 8px 14px; border: 1px solid var(--border); background: #fff; border-radius: 20px; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: 0.2s; }
+    .filtro-btn:hover { border-color: var(--text); }
+    .filtro-btn.activo { background: var(--text); color: #fff; border-color: var(--text); }
+
+    /* Cuadrícula de Productos */
+    .catalogo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+    .tarjeta { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s; }
+    .tarjeta:hover { transform: translateY(-4px); }
+    .imagen-placeholder { width: 100%; height: 210px; background: #f2f3f5; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #888; gap: 8px; }
+    
+    .tarjeta-info { padding: 16px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .categoria { font-size: 0.75rem; text-transform: uppercase; color: var(--muted); font-weight: 700; letter-spacing: 1px; }
+    .titulo-prod { font-size: 1.1rem; font-weight: 700; margin: 4px 0; }
+    .precio-prod { font-size: 1.15rem; font-weight: 800; color: var(--text); margin-bottom: 12px; }
+    
+    .tallas-disponibles { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .badge-talla { font-size: 0.75rem; padding: 4px 8px; background: #f0f0f0; border-radius: 4px; font-weight: 600; }
+
+    .btn-pedir { width: 100%; padding: 12px; background: var(--accent); color: #fff; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; text-align: center; text-decoration: none; display: block; font-size: 0.9rem; }
+    .btn-pedir:hover { opacity: 0.9; }
+    .sin-resultados { grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--muted); }
+
+    /* Preguntas Frecuentes */
+    .faq-box { max-width: 800px; margin: 40px auto 20px; padding: 20px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+    .faq-box h2 { font-size: 1.3rem; margin-bottom: 16px; text-align: center; }
+    details { border-bottom: 1px solid var(--border); padding: 12px 0; cursor: pointer; }
+    details:last-child { border-bottom: none; }
+    summary { font-weight: 700; font-size: 0.95rem; }
+    details p { margin-top: 8px; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-header">
+      <svg width="42" height="42" viewBox="0 0 512 512" xmlns="http://w3.org">
+        <rect width="512" height="512" rx="96" fill="#121212"/>
+        <path d="M136 140 L256 350 L376 140" fill="none" stroke="#FFFFFF" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M176 280 L336 140" fill="none" stroke="#0057FF" stroke-width="30" stroke-linecap="round"/>
+      </svg>
+      <span class="logo-texto">VEXARA</span>
+    </div>
+    <p class="eslogan">Diseño en movimiento · Envíos a todo México</p>
+  </header>
+
+  <section class="filtros-contenedor">
+    <span class="filtros-titulo">Filtra por tu talla disponible (MX):</span>
+    <div class="filtros-botones">
+      <button class="filtro-btn activo" onclick="filtrarPorTalla('todas', this)">Ver todos</button>
+      <button class="filtro-btn" onclick="filtrarPorTalla('24', this)">24 MX</button>
+      <button class="filtro-btn" onclick="filtrarPorTalla('25', this)">25 MX</button>
+      <button class="filtro-btn" onclick="filtrarPorTalla('25.5', this)">25.5 MX</button>
+      <button class="filtro-btn" onclick="filtrarPorTalla('26', this)">26 MX</button>
+      <button class="filtro-btn" onclick="filtrarPorTalla('27', this)">27 MX</button>
+      <button class="filtro-btn" onclick="filtrarPorTalla('28', this)">28 MX</button>
+    </div>
+  </section>
+
+  <main class="catalogo-grid" id="grid-productos"></main>
+
+  <section class="faq-box">
+    <h2>Preguntas Frecuentes</h2>
+    <details>
+      <summary>¿Cómo sé qué talla pedir?</summary>
+      <p>Nuestros modelos vienen en talla mexicana estándar (MX). Mide tu pie en centímetros del talón a la punta del dedo más largo; si mides 26 cm, tu talla ideal es 26 MX.</p>
+    </details>
+    <details>
+      <summary>¿Qué pasa si no me queda la talla?</summary>
+      <p>Tienes hasta 7 días naturales después de recibir tu pedido para solicitar un cambio de número, siempre que el calzado esté nuevo, limpio y en su caja original.</p>
+    </details>
+    <details>
+      <summary>¿Cuánto tarda en llegar mi pedido?</summary>
+      <p>En la Comarca Lagunera (Lerdo, Gómez Palacio y Torreón) entregamos el mismo día o al día siguiente. Para el resto de México tarda de 2 a 5 días hábiles con guía de rastreo.</p>
+    </details>
+    <details>
+      <summary>¿Qué métodos de pago aceptan?</summary>
+      <p>Aceptamos transferencia SPEI, depósito en OXXO, pago con tarjeta y pago contra entrega en zonas seleccionadas de La Laguna.</p>
+    </details>
+  </section>
+
+  <script>
+    const telefonoWhatsApp = "5218710000000"; // Cambia por tu número real con 521
+
+    const inventario = [
+      { id: 1, nombre: "Tenis Vexara Apex Blanco", categoria: "Urbano", precio: 899, tallas: ["25", "25.5", "26", "27", "28"] },
+      { id: 2, nombre: "Vexara Shadow Negro Mate", categoria: "Casual", precio: 949, tallas: ["26", "27", "28"] },
+      { id: 3, nombre: "Vexara Aura Arena", categoria: "Dama / Unisex", precio: 849, tallas: ["24", "25", "25.5", "26"] },
+      { id: 4, nombre: "Botín Vexara Terra", categoria: "Vestir / Casual", precio: 1199, tallas: ["25.5", "26", "27"] }
+    ];
+
+    function renderizarProductos(tallaFiltro = "todas") {
+      const contenedor = document.getElementById("grid-productos");
+      contenedor.innerHTML = "";
+
+      const filtrados = tallaFiltro === "todas"
+        ? inventario
+        : inventario.filter(p => p.tallas.includes(tallaFiltro));
+
+      if (filtrados.length === 0) {
+        contenedor.innerHTML = `<div class="sin-resultados">Por el momento no tenemos modelos en talla <strong>${tallaFiltro} MX</strong>.</div>`;
+        return;
+      }
+
+      filtrados.forEach(prod => {
+        const tallasHTML = prod.tallas.map(t => `<span class="badge-talla">${t}</span>`).join("");
+        const textoTalla = tallaFiltro !== "todas" ? ` en talla *${tallaFiltro} MX*` : "";
+        const mensaje = `Hola Vexara, me interesa el modelo *${prod.nombre}* ($${prod.precio} MXN)${textoTalla}.`;
+        const enlaceWA = `https://wa.me{telefonoWhatsApp}?text=${encodeURIComponent(mensaje)}`;
+
+        contenedor.innerHTML += `
+          <article class="tarjeta">
+            <div class="imagen-placeholder">
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#999999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 16h18v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2z"/>
+                <path d="M3 16l2-7h5l3 3h5a3 3 0 0 1 3 3v1"/>
+                <path d="M10 9l1.5 2"/>
+              </svg>
+              <span style="font-size: 0.75rem; font-weight: 600; letter-spacing: 1px;">VEXARA MODELO</span>
+            </div>
+            <div class="tarjeta-info">
+              <div>
+                <span class="categoria">${prod.categoria}</span>
+                <h2 class="titulo-prod">${prod.nombre}</h2>
+                <p class="precio-prod">$${prod.precio} MXN</p>
+                <div class="tallas-disponibles">${tallasHTML}</div>
+              </div>
+              <a href="${enlaceWA}" target="_blank" class="btn-pedir">Pedir por WhatsApp</a>
+            </div>
+          </article>
+        `;
+      });
+    }
+
+    function filtrarPorTalla(talla, boton) {
+      document.querySelectorAll(".filtro-btn").forEach(b => b.classList.remove("activo"));
+      boton.classList.add("activo");
+      renderizarProductos(talla);
+    }
+
+    renderizarProductos();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
