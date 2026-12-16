@@ -1,10 +1,6 @@
-const CACHE_NAME = 'vexara-pwa-v1';
-const ARCHIVOS = ['./', './index.html', './manifest.json', './logo-vexara.svg'];
-
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ARCHIVOS)));
+  e.waitUntil(caches.open('eduardo-v1').then(c => c.addAll(['./', './index.html', './manifest.json', './icono-512.png'])));
 });
-
 self.addEventListener('fetch', e => {
-  e.respondWith(caches.match(e.request).then(res => res || fetch(e.request)));
+  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
 });
