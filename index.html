@@ -1,54 +1,96 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Eduardo</title>
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#000000">
-  <style>
-    body { background: #000; color: #fff; text-align: center; font-family: Arial; padding: 40px 20px; }
-    img { width: 120px; height: 150px; border-radius: 25%; object-fit: cover; }
-    h1 { margin-top: 15px; letter-spacing: 4px; }
-    button { margin-top: 25px; padding: 35px 30px; font-size: 18px; border: none; border-radius: 3px; background: linear-gradient(90deg, #00d4ff, #a855f7, #ec4899); color: #fff; font-weight: bold; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eduardo</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#000;color:#fff}
+header{text-align:center;padding:20px}
+header img{width:120px;height:120px;border-radius:50%;object-fit:contain;background:#000;padding:35px;border:3px solid #00d4ff}
+header h1{letter-spacing:4px;margin-top:10px;background:linear-gradient(90deg,#00d4ff,#a855f7,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+header p{margin-top:5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.card{background:#111;border-radius:15px;overflow:hidden;padding-bottom:10px}
+.card img{width:100%;height:140px;object-fit:cover}
+.card h3{font-size:13px;padding:8px 8px 2px}
+.card .color{font-size:11px;color:#aaa;padding:0 8px}
+.precio{padding:5px 8px}
+.antes{color:#888;text-decoration:line-through;font-size:12px}
+.ahora{color:#00ff88;font-weight:bold;font-size:15px}
+.desc{background:#ec4899;color:#fff;font-size:11px;padding:3px 7px;border-radius:10px;margin-left:5px}
+button{width:calc(100% - 16px);margin:8px;background:linear-gradient(90deg,#00d4ff,#a855f7,#ec4899);color:#fff;border:none;padding:9px;border-radius:20px;font-weight:bold}
+</style>
 </head>
 <body>
-  <img src="icono-512.png" alt="Eduardo">
-  <h1>EDUARDO</h1>
-  <p>Muévete a tu velocidad.</p>
-  <button id="instalar">INSTALAR APLICACIÓN</button>
-  <p id="mensaje" style="margin-top:15px; color:#aaa;"></p>
-
-  <script>
-    let eventoInstalar;
-    const boton = document.getElementById('instalar');
-    const mensaje = document.getElementById('mensaje');
-
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      eventoInstalar = e;
-      mensaje.textContent = 'Lista para instalar en tu celular';
-    });
-
-    boton.addEventListener('click', async () => {
-      if (eventoInstalar) {
-        eventoInstalar.prompt();
-        const resultado = await eventoInstalar.userChoice;
-        if (resultado.outcome === 'accepted') {
-          mensaje.textContent = '¡Instalada! Busca Eduardo en tu celular';
-        } else {
-          mensaje.textContent = 'No se instaló, inténtalo otra vez';
-        }
-        eventoInstalar = null;
-      } else {
-        mensaje.textContent = 'En tu celular dale a los 3 puntitos y luego a Instalar aplicación';
-      }
-    });
-
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js');
-    }
-  </script>
+<header>
+<img src="icono-512.png" alt="Eduardo">
+<h1>EDUARDO</h1>
+<p>Muévete a tu velocidad. Envíos gratis en todo México.</p>
+</header>
+<div class="grid" id="grid"></div>
+<script>
+const tenis=[
+["Eduardo Runner Rojo","Rojo","https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500",1899,30],
+["Eduardo Air Azul","Azul","https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=500",1799,25],
+["Eduardo Street Blanco","Blanco","https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=500",1599,20],
+["Eduardo Urban Negro","Negro","https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=500",1999,35],
+["Eduardo Flex Verde","Verde","https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=500",1699,15],
+["Eduardo Max Amarillo","Amarillo","https://images.unsplash.com/photo-1605348532760-6753d2c43329?w=500",1499,40],
+["Eduardo Pro Naranja","Naranja","https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=500",1799,28],
+["Eduardo Classic Gris","Gris","https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500",1899,22],
+["Eduardo Turbo Morado","Morado","https://images.unsplash.com/photo-1512374382149-233c42b6a83b?w=500",1699,18],
+["Eduardo Sport Rosa","Rosa","https://images.unsplash.com/photo-1597045566677-8cf032ed6634?w=500",1599,32],
+["Eduardo Runner Celeste","Celeste","https://images.unsplash.com/photo-1543508282-6319a3e2621f?w=500",1799,26],
+["Eduardo Air Café","Café","https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=500",1999,30],
+["Eduardo Street Dorado","Dorado","https://images.unsplash.com/photo-1603808033192-082d6919d3e1?w=500",2199,12],
+["Eduardo Urban Plateado","Plateado","https://images.unsplash.com/photo-1608234807905-4466023792f5?w=500",1899,20],
+["Eduardo Flex Turquesa","Turquesa","https://images.unsplash.com/photo-1605348532760-6753d2c43329?w=500",1599,24],
+["Eduardo Max Vino","Vino","https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500",1799,35],
+["Eduardo Pro Beige","Beige","https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=500",1699,15],
+["Eduardo Classic Azul Marino","Azul Marino","https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=500",1999,28],
+["Eduardo Turbo Lima","Lima","https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=500",1499,45],
+["Eduardo Sport Coral","Coral","https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=500",1599,22],
+["Eduardo Runner Fucsia","Fucsia","https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=500",1799,30],
+["Eduardo Air Oliva","Oliva","https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=500",1899,18],
+["Eduardo Street Menta","Menta","https://images.unsplash.com/photo-1603808033192-082d6919d3e1?w=500",1699,25],
+["Eduardo Urban Rojo Negro","Rojo / Negro","https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500",2099,38],
+["Eduardo Flex Blanco Negro","Blanco / Negro","https://images.unsplash.com/photo-1512374382149-233c42b6a83b?w=500",1899,27],
+["Eduardo Max Multicolor","Multicolor","https://images.unsplash.com/photo-1597045566677-8cf032ed6634?w=500",1999,33],
+["Eduardo Pro Cielo","Cielo","https://images.unsplash.com/photo-1543508282-6319a3e2621f?w=500",1599,20],
+["Eduardo Classic Chocolate","Chocolate","https://images.unsplash.com/photo-1608234807905-4466023792f5?w=500",1799,16],
+["Eduardo Turbo Neón","Neón","https://images.unsplash.com/photo-1605348532760-6753d2c43329?w=500",1899,42],
+["Eduardo Sport Grafito","Grafito","https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=500",1699,24],
+["Eduardo Runner Salmón","Salmón","https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=500",1499,29],
+["Eduardo Air Lila","Lila","https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=500",1799,21],
+["Eduardo Street Camuflaje","Camuflaje","https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=500",1999,31],
+["Eduardo Urban Eléctrico","Azul Eléctrico","https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=500",1899,26],
+["Eduardo Flex Arena","Arena","https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500",1699,19],
+["Eduardo Max Esmeralda","Esmeralda","https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500",2099,36],
+["Eduardo Pro Índigo","Índigo","https://images.unsplash.com/photo-1512374382149-233c42b6a83b?w=500",1799,23],
+["Eduardo Classic Terracota","Terracota","https://images.unsplash.com/photo-1597045566677-8cf032ed6634?w=500",1599,28],
+["Eduardo Turbo Hielo","Hielo","https://images.unsplash.com/photo-1543508282-6319a3e2621f?w=500",1899,15],
+["Eduardo Sport Borgoña","Borgoña","https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=500",1999,34],
+["Eduardo Runner Mostaza","Mostaza","https://images.unsplash.com/photo-1603808033192-082d6919d3e1?w=500",1499,37],
+["Eduardo Air Pistache","Pistache","https://images.unsplash.com/photo-1608234807905-4466023792f5?w=500",1699,22],
+["Eduardo Street Carbón","Carbón","https://images.unsplash.com/photo-1605348532760-6753d2c43329?w=500",1999,30],
+["Eduardo Urban Magenta","Magenta","https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=500",1799,27],
+["Eduardo Flex Cobalto","Cobalto","https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=500",1899,20],
+["Eduardo Max Nude","Nude","https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=500",1599,25],
+["Eduardo Pro Violeta","Violeta","https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=500",1899,32],
+["Eduardo Classic Jade","Jade","https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=500",1799,18],
+["Eduardo Turbo Cereza","Cereza","https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500",1999,40],
+["Eduardo Sport Edición Eduardo","Negro / Neón","https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500",2299,50]
+];
+const grid=document.getElementById('grid');
+tenis.forEach(t=>{
+  const final=Math.round(t[3]*(1-t[4]/100));
+  grid.innerHTML+=`<div class="card"><img src="${t[2]}"><h3>${t[0]}</h3><div class="color">Color: ${t[1]} - Hombre</div><div class="precio"><span class="antes">$${t[3]}</span><span class="ahora"> $${final}</span><span class="desc">-${t[4]}%</span></div><button>COMPRAR</button></div>`;
+});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+</script>
 </body>
 </html>
