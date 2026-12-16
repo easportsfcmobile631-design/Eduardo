@@ -1,16 +1,23 @@
 {
-  "name": "Vexara | Calzado Oficial",
-  "short_name": "Vexara",
-  "description": "Catálogo oficial de calzado urbano y casual Vexara en México.",
-  "start_url": "./index.html",
+  "name": "Eduardo",
+  "short_name": "Eduardo",
+  "description": "Muévete a tu velocidad. Envíos gratis en todo México.",
+  "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#121212",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "icons": [
     {
-      "src": "logo-vexara.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
+      "src": "icono-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icono-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
