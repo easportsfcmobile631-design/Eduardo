@@ -139,7 +139,78 @@ const ZAPATOS_FOTOS=[
 "https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=400",
 "https://images.unsplash.com/photo-1582897085656-c636d006a246?w=400"
 ];
-
+const nombresZapatos=[
+["Zapato Oxford Negro Piel - Trabajo",2199,30],["Zapato Derby Negro - Oficina",1999,25],["Zapato Oxford Negro Charol - Fiesta",2299,20],["Zapato Escolar Negro Piel - Escuela",1299,35],["Zapato Trabajo Negro - Profesional",1899,28],
+["Zapato Oxford Negro Mate - Vestir",2199,22],["Zapato Derby Negro - Profesional",1999,32],["Zapato Escolar Negro - Escuela",1399,40],["Zapato Trabajo Negro Industrial - Trabajo",1899,24],["Zapato Oxford Negro Brillante - Vestir",2299,26],
+["Zapato Mocasín Negro - Oficina",1799,30],["Zapato Derby Negro - Negocios",2099,27],["Zapato Oxford Negro - Boda",2599,15],["Zapato Escolar Negro - Secundaria",1299,38],["Zapato Trabajo Negro - Oficina",1999,21],
+["Zapato Oxford Negro - Graduación",2499,30],["Zapato Derby Negro - Entrevista",1899,20],["Zapato Escolar Negro - Prepa",1399,32],["Zapato Trabajo Negro - Seguridad",1999,25],["Zapato Oxford Negro - Formal",2199,29],
+["Zapato Oxford Negro - Clásico",2199,23],["Zapato Derby Negro - Elegante",1999,19],["Zapato Escolar Negro - Primaria",1199,42],["Zapato Trabajo Negro - Oficina Premium",2299,16],["Zapato Oxford Negro - Piel Genuina",2399,28],
+["Zapato Derby Negro - Confort",1899,31],["Zapato Escolar Negro - Uniforme",1299,33],["Zapato Trabajo Negro - Diario",1799,22],["Zapato Oxford Negro - Ceremonia",2599,17],["Zapato Derby Negro - Vestir Diario",1999,26],
+["Zapato Oxford Negro - Ejecutivo Plus",2499,20],["Zapato Escolar Negro - Colegio",1399,36],["Zapato Trabajo Negro - Empresa",2099,24],["Zapato Oxford Negro - Traje",2299,30],["Zapato Derby Negro - Pantalón Vestir",1999,18],
+["Zapato Oxford Negro - Oficina Deluxe",2599,14],["Zapato Escolar Negro - Bachillerato",1399,29],["Zapato Trabajo Negro - Jefe",2399,21],["Zapato Oxford Negro - Papá",1899,27],["Zapato Derby Negro - Elegante Plus",1799,25],
+["Zapato Oxford Negro - Hijo",1699,34],["Zapato Escolar Negro - Examen",1299,37],["Zapato Trabajo Negro - Reunión",2099,23],["Zapato Oxford Negro - Iglesia",2199,19],["Zapato Derby Negro - Cumpleaños",1999,28],
+["Zapato Oxford Negro - Edición Eduardo 1",2899,50],["Zapato Derby Negro - Edición Eduardo 2",2899,45],["Zapato Oxford Negro - Edición Eduardo 3",2899,40],["Zapato Escolar Negro - Edición Eduardo",1999,38],["Zapato Trabajo Negro - Edición Eduardo",2499,35]
+];
+const zapatos = nombresZapatos.map((z,i)=>[z[0],"Negro - Trabajo / Escuela",ZAPATOS_FOTOS[i],z[1],z[2]]);
+const corbatas=[
+["Corbata Eduardo Negra Clásica","Negro","https://http2.mlstatic.com/D_NQ_NP_946310-CBT114690447159_072026-O.webp",599,30],
+["Corbata Eduardo Azul Marino","Azul Marino","https://resources.sanborns.com.mx/medios-plazavip/t1/171873769491SpFY5CLACSY741jpg?scale=50&qlty=75",599,25],
+["Corbata Eduardo 3","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCelMsrZVo5q1dkmA7oFb1TEBQWBBbjjFvwvItwwCHIg&s",499,20],
+["Corbata Eduardo 4","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTv8eDgz1kPJhJRIWCk3ilc9XcJKZAcbnvWWoW1E9cImT8SYzWODIS8ZiwR&s=10",499,35],
+["Corbata Eduardo 5","Corbata","https://http2.mlstatic.com/D_Q_NP_2X_978409-CBT112037263849_052026-P.webp",699,28],
+["Corbata Eduardo 6","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDruAK286eimOrbdYk87Lc4QA2wcESHDZK7zxR1__VhQ&s=10",499,22],
+["Corbata Eduardo 7","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBVuBA2ZGDHL2n20v5fu2RZkAwXvNd0xF3Ucc_IuJ-XA&s=10",499,32],
+["Corbata Eduardo 8","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStOJIIDR0YKgnWp6pT-8qU3eLL4orZQIZ2tzlr-6tPYg&s=10",499,40],
+["Corbata Eduardo 9","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDB7UauD7MufwooYsifIcek2hzz2wZYyvN7rdUBwZKgw&s=10",499,24],
+["Corbata Eduardo 10","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8gzveuwAjntBYV-CHB4d5NOdbOdF1Y1_yOgqjlT1pKQ&s=10",499,26],
+["Corbata Eduardo 11","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzHzz8TaAfqjHPFuJhPkMsEk-j4UftyVfxlNSIHm1OiA&s=10",499,30],
+["Corbata Eduardo Azul Marino Textura","Azul Marino","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMpLxqCpFTpk8W07k1FEXX2UG1zHdMXxsxmZGZ-uqXyg&s=10",599,18],
+["Corbata Eduardo Vino Rayas","Vino / Guinda","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEKvuJSDK23ADDUjyhRnAwEN1_QoT9jrilEDI3QMXkaw&s=10",699,35],
+["Corbata Eduardo 14","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYj8tmURtS-2zAWIFLYi7GK2Ll6iEwZVTXtAM1_2rnaQ&s=10",499,21],
+["Corbata Eduardo 15","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRI3hvcuGTUW5ZKoyyFdyZ3nyiqHccoRwmZHlgYImk7bw&s=10",499,27],
+["Corbata Eduardo 16","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNO-Acvet02IlkOaXVJH1il772Ucw99n2oD--0aGBc5Q&s=10",499,23],
+["Corbata Eduardo 17","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMGlw5vR0YdxEM0WQ6uxgTsPVwzdyREwjeKM0KNI4XBQ&s=10",499,29],
+["Corbata Eduardo 18","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDsHkFgefC_TA223oJdK8Xs0QHzV4sj_GSrFR-RqsC-A&s=10",499,19],
+["Corbata Eduardo Negra Lisa","Negro","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvUDxP-zeLtrxmHQXEksftF2hKr9JnaDPR6euN_tBluA&s=10",599,33],
+["Corbata Eduardo Azul Clarito","Azul Clarito","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyORQTILwvgyZ0AqOg85eibfyguiHdCgm-9V74tzSXCg&s=10",599,31],
+["Corbata Eduardo 21","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvj-bw_KtAwbyk4vob1IRLaGf04I8eXDlutN1z-F1SFQ&s=10",499,25],
+["Corbata Eduardo 22","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7E5m4fDlsSlw3yvgjLBaMzeq6HmqT4KKa4g4ojWv-hQ&s=10",499,22],
+["Corbata Eduardo 23","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDWNnpZtENmybS32TJ9i8ZOpGC9qnjCs6a5ubwOYLB8g&s=10",499,28],
+["Corbata Eduardo 24","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcST7Q2i-hR4BPOcUEX5tuo6qNHBWPGsFMH6FfNZDLzRrQ&s=10",499,20],
+["Corbata Eduardo 25","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0SEwh2TPoP-cZq0qEeiF2KwEpCvg92Qyxfy5rTNuzOw&s=10",499,34],
+["Corbata Eduardo 26","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRt_lNQey_Wf9wrDtj-rBNKrGlTJ0xFzXCtmMmbaFeDRg&s=10",499,26],
+["Corbata Eduardo 27","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQh8WMtpnmUx_G0OOovR3t4NAwXIaEi26AhndZPnqrqMg&s=10",499,30],
+["Corbata Eduardo 28","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSALkxDMJKjFS5Q3swPz1DI92QSpUz5p6bzRolHBQUg8Q&s",499,24],
+["Corbata Eduardo 29","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8g9PIzblTGLPf46n9YZUslWRc70ZC5fVhYKA0szRz7g&s",499,18],
+["Corbata Eduardo 30","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRB0DyX-WltJ9tIpP-6-d2Rx6DTk_EyRW96QFSm9VXKUw&s=10",499,32],
+["Corbata Eduardo 31","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3AfakqR7OtWyF2Li8S_UvYKtzk2BAn0dvgFtrODmePw&s=10",499,21],
+["Corbata Eduardo 32","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_GbZASjCrlVHBpGjm35LMQhO8Wu_QvBeuAdCn1Of30w&s=10",499,29],
+["Corbata Eduardo 33","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCbRyoUKqrDEMfQxR4vZYlRPow3hWqb8D5kf-5TyuT_w&s=10",499,23],
+["Corbata Eduardo 34","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6smD7E6m0UzTeh5REkL4w1npsu_MhfqEpMieQcA8DdQ&s=10",499,27],
+["Corbata Eduardo 35","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbSQH19QMzOjXJqudARG7jazpCSLkI4NdB5SUNyFo9Xg&s=10",499,20],
+["Corbata Eduardo 36","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQFGrzuaEYJpsVMs4F8XcZfIHcgnLhFDtnhVZpFXk4Dw&s=10",499,35],
+["Corbata Eduardo 37","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCiLwiGEKQ780qCQ48DSbl8x4jrhgCebxqYeHeIjQ-cw&s=10",499,19],
+["Corbata Eduardo 38","Corbata","https://img.joomcdn.net/633604a5e2eecb3e06f5770062685922b135df16_original.jpeg",699,30],
+["Corbata Eduardo 39","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIbgBtg7EpU-z9jfhl9hrAmVh6laoiu5RZfPzGwwQqFg&s",499,25],
+["Corbata Eduardo 40","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDq_u_xJVFgqSyTQ_nnBACAijXQLGVKu0f7v1p5nGJ9Q&s=10",499,28],
+["Corbata Eduardo 41","Corbata","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-d7QMKkQTlmYiguhvJhMboPG2TZxjdJJlOIAJ8VBBGQ&s",499,22],
+["Corbata Eduardo Edición 42","Corbata - Edición","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZLSJyvBcLl2DFj0aC2RwJxZXkOwYOgmIIQIWY5OXAUA&s",799,50]
+];
+function pintar(lista,id){
+  const grid=document.getElementById(id);
+  lista.forEach(t=>{
+    const final=Math.round(t[3]*(1-t[4]/100));
+    grid.innerHTML+=`<div class="card"><img src="${t[2]}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.background='#333'"><h3>${t[0]}</h3><div class="color">${t[1]} - Hombre</div><div class="precio"><span class="antes">$${t[3]}</span><span class="ahora"> $${final}</span><span class="desc">-${t[4]}%</span></div><button>COMPRAR</button></div>`;
+  });
+}
+document.getElementById('contador').textContent = tenis.length + ' tenis + ' + zapatos.length + ' zapatos + ' + corbatas.length + ' corbatas = ' + (tenis.length+zapatos.length+corbatas.length) + ' productos';
+pintar(tenis,'gridTenis');
+pintar(zapatos,'gridZapatos');
+pintar(corbatas,'gridCorbatas');
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+</script>
+</body>
+</html>
 
 
 
