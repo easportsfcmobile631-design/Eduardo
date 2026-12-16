@@ -243,7 +243,7 @@ function pintar(lista,id){
     grid.innerHTML+=`<div class="card"><img src="${t[2]}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.background='#333'"><h3>${t[0]}</h3><div class="color">${t[1]} - Hombre</div><div class="precio"><span class="antes">$${t[3]}</span><span class="ahora"> $${final}</span><span class="desc">-${t[4]}%</span></div><button>COMPRAR</button></div>`;
   });
 }
-document.getElementById('contador').textContent = tenis.length + ' tenis + ' + zapatos.length + ' zapatos + ' + corbatas.length + ' corbatas = ' + (tenis.length+zapatos.length+corbatas.length) + ' productos';
+document.getElementById('contador').textContent = tenis.length + ' tenis + ' + zapatos.length + ' zapatos + ' + corbatas.length + ' corbatas + ' + lentes.length + ' lentes = ' + (tenis.length+zapatos.length+corbatas.length+lentes.length) + ' productos';
 pintar(tenis,'gridTenis');
 pintar(zapatos,'gridZapatos');
 pintar(corbatas,'gridCorbatas');
