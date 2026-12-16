@@ -1,6 +1,13 @@
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open('eduardo-v1').then(c => c.addAll(['./', './index.html', './manifest.json', './icono-512.png'])));
+  e.waitUntil(
+    caches.open('eduardo-v2').then(cache => {
+      return cache.addAll(['./', './manifest.json', './icono-512.png']);
+    })
+  );
 });
+
 self.addEventListener('fetch', e => {
-  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
+  e.respondWith(
+    fetch(e.request).catch(() => caches.match(e.request))
+  );
 });
