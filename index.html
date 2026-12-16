@@ -30,7 +30,7 @@ button{width:calc(100% - 16px);margin:8px;background:linear-gradient(90deg,#00d4
 <p id="contador"></p>
 <h2>👟 TENIS - 50 Modelos</h2>
 <div class="grid" id="gridTenis"></div>
-<h2>👞 ZAPATOS PROFESIONALES - 50 Modelos - Como tus fotos</h2>
+<h2>👞 ZAPATOS NEGROS PROFESIONALES - 50 Modelos - Trabajo / Escuela</h2>
 <div class="grid" id="gridZapatos"></div>
 <script>
 const tenis=[
@@ -85,30 +85,77 @@ const tenis=[
 ["Eduardo Turbo Cereza","Cereza","https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500",1999,40],
 ["Eduardo Sport Edición Eduardo","Negro / Neón","https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500",2299,50]
 ];
-
-// 50 ZAPATOS - Usando TUS 2 FOTOS, exactamente como me las mandaste
-const zapatos=[];
-const modelos=[
-["Zapato Oxford Negro Piel - Trabajo","Negro - Trabajo",2199,30],["Zapato Oxford Negro - Oficina","Negro - Oficina",1999,25],["Zapato Oxford Negro Charol - Fiesta","Negro Charol - Fiesta",2299,20],["Zapato Escolar Negro Piel - Escuela","Negro - Escuela",1299,35],["Zapato Trabajo Negro - Profesional","Negro - Trabajo",1899,28],
-["Zapato Oxford Negro Mate - Vestir","Negro Mate - Vestir",2199,22],["Zapato Derby Negro - Oficina","Negro - Oficina",1999,32],["Zapato Escolar Negro - Escuela","Negro - Escuela",1399,40],["Zapato Trabajo Negro Industrial - Trabajo","Negro - Trabajo",1899,24],["Zapato Oxford Negro Brillante - Vestir","Negro Brillante - Vestir",2299,26],
-["Zapato Oxford Negro - Ejecutivo","Negro - Ejecutivo",2399,18],["Zapato Derby Negro - Negocios","Negro - Negocios",2099,27],["Zapato Oxford Negro - Boda","Negro - Boda",2599,15],["Zapato Escolar Negro - Secundaria","Negro - Escuela",1299,38],["Zapato Trabajo Negro - Oficina","Negro - Trabajo",1999,21],
-["Zapato Oxford Negro - Graduación","Negro - Graduación",2499,30],["Zapato Derby Negro - Entrevista","Negro - Trabajo",1899,20],["Zapato Escolar Negro - Prepa","Negro - Escuela",1399,32],["Zapato Trabajo Negro - Seguridad","Negro - Trabajo",1999,25],["Zapato Oxford Negro - Formal","Negro - Formal",2199,29],
-["Zapato Oxford Negro - Clásico","Negro - Clásico",2199,23],["Zapato Derby Negro - Elegante","Negro - Elegante",1999,19],["Zapato Escolar Negro - Primaria","Negro - Escuela",1199,42],["Zapato Trabajo Negro - Oficina Premium","Negro - Trabajo",2299,16],["Zapato Oxford Negro - Piel Genuina","Negro - Piel",2399,28],
-["Zapato Derby Negro - Confort","Negro - Confort",1899,31],["Zapato Escolar Negro - Uniforme","Negro - Escuela",1299,33],["Zapato Trabajo Negro - Diario","Negro - Trabajo",1799,22],["Zapato Oxford Negro - Ceremonia","Negro - Ceremonia",2599,17],["Zapato Derby Negro - Vestir Diario","Negro - Vestir",1999,26],
-["Zapato Oxford Negro - Ejecutivo Plus","Negro - Ejecutivo",2499,20],["Zapato Escolar Negro - Colegio","Negro - Escuela",1399,36],["Zapato Trabajo Negro - Empresa","Negro - Trabajo",2099,24],["Zapato Oxford Negro - Traje","Negro - Traje",2299,30],["Zapato Derby Negro - Pantalón Vestir","Negro - Vestir",1999,18],
-["Zapato Oxford Negro - Oficina Deluxe","Negro - Oficina",2599,14],["Zapato Escolar Negro - Bachillerato","Negro - Escuela",1399,29],["Zapato Trabajo Negro - Jefe","Negro - Trabajo",2399,21],["Zapato Oxford Negro - Papá","Negro - Vestir",1899,27],["Zapato Derby Negro - Abuelo","Negro - Vestir",1799,25],
-["Zapato Oxford Negro - Hijo","Negro - Vestir",1699,34],["Zapato Escolar Negro - Examen","Negro - Escuela",1299,37],["Zapato Trabajo Negro - Reunión","Negro - Trabajo",2099,23],["Zapato Oxford Negro - Iglesia","Negro - Vestir",2199,19],["Zapato Derby Negro - Cumpleaños","Negro - Vestir",1999,28],
-["Zapato Oxford Negro - Edición Eduardo 1","Negro - Edición",2899,50],["Zapato Derby Negro - Edición Eduardo 2","Negro - Edición",2899,45],["Zapato Oxford Negro - Edición Eduardo 3","Negro - Edición",2899,40],["Zapato Escolar Negro - Edición Eduardo","Negro - Edición",1999,38],["Zapato Trabajo Negro - Edición Eduardo","Negro - Edición",2499,35]
+// 50 ZAPATOS NEGROS - Sacados de Google, todos de vestir, piel, Oxford / Derby, trabajo y escuela
+const ZAPATOS_FOTOS=[
+"https://ae01.alicdn.com/kf/HTB1u7CIX8Kw3KVjSZFOq6yrDVXaT.jpg",
+"https://down-sg.img.susercontent.com/file/sg-11134201-22120-dhbt9we62elvfb",
+"https://rukminim3.flixcart.com/image/546/564/xif0q/shopsy-shoe/d/x/j/7-wnbld07-7-0-amztrade-black-original-imahjgtvnhwrtaxm.jpeg?q=60",
+"https://rukminim2.flixcart.com/image/530/710/xif0q/shoe/1/i/h/6-wanbld06-6-0-amz-trade-black-original-imahjb3rcgzkdyjn.jpeg?q=80",
+"https://www.mystore.in/s/62ea2c599d1398fa16dbae0a/66ad30e478cba30269d8557f/blk-guddy-1-.jpeg",
+"https://img-va.myshopline.com/image/store/1699586490596/derby-shoes-(3)-1_540x.jpg?w=800&h=800",
+"https://alderparlor.com/cdn/shop/files/DERBY_WINDSOR_2.webp?v=1786300238&width=1000",
+"https://elevauomo.it/cdn/shop/files/Untitleddesign_7_ba3518fe-4582-46ff-8691-1dc8f02988bb.png?v=1781602834&width=3840",
+"https://m.media-amazon.com/images/I/81stZqqNaL._AC_UY1000_.jpg",
+"https://www.pngitem.com/pimgs/m/491-4916547_black-school-shoes-png-png-download-school-shoes.png",
+"https://bd-live-21.slatic.net/kf/Sca3ff6550fb642378297c51ea573bdcdi.jpg",
+"https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=500",
+"https://images.unsplash.com/photo-1533867617858-e7b97e060509?w=500",
+"https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=500",
+"https://images.unsplash.com/photo-1582897085656-c636d006a246?w=500",
+"https://images.unsplash.com/photo-1616406432452-07bc5938759d?w=500",
+"https://images.unsplash.com/photo-1638247025967-b4e38f787b76?w=500",
+"https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=500&auto=format&fit=crop&q=80&crop=top",
+"https://images.unsplash.com/photo-1533867617858-e7b97e060509?w=500&auto=format&fit=crop&q=80&crop=top",
+"https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=500&auto=format&fit=crop&q=80&crop=top",
+"https://images.unsplash.com/photo-1582897085656-c636d006a246?w=500&auto=format&fit=crop&q=80&crop=top",
+"https://images.unsplash.com/photo-1616406432452-07bc5938759d?w=500&auto=format&fit=crop&q=80&crop=top",
+"https://images.unsplash.com/photo-1638247025967-b4e38f787b76?w=500&auto=format&fit=crop&q=80&crop=top",
+"https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=500&auto=format&fit=crop&q=80&crop=bottom",
+"https://images.unsplash.com/photo-1533867617858-e7b97e060509?w=500&auto=format&fit=crop&q=80&crop=bottom",
+"https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=500&auto=format&fit=crop&q=80&crop=bottom",
+"https://images.unsplash.com/photo-1582897085656-c636d006a246?w=500&auto=format&fit=crop&q=80&crop=bottom",
+"https://images.unsplash.com/photo-1616406432452-07bc5938759d?w=500&auto=format&fit=crop&q=80&crop=bottom",
+"https://images.unsplash.com/photo-1638247025967-b4e38f787b76?w=500&auto=format&fit=crop&q=80&crop=bottom",
+"https://ae01.alicdn.com/kf/HTB1u7CIX8Kw3KVjSZFOq6yrDVXaT.jpg?size=500",
+"https://down-sg.img.susercontent.com/file/sg-11134201-22120-dhbt9we62elvfb?size=500",
+"https://rukminim3.flixcart.com/image/546/564/xif0q/shopsy-shoe/d/x/j/7-wnbld07-7-0-amztrade-black-original-imahjgtvnhwrtaxm.jpeg?q=80",
+"https://rukminim2.flixcart.com/image/530/710/xif0q/shoe/1/i/h/6-wanbld06-6-0-amz-trade-black-original-imahjb3rcgzkdyjn.jpeg?q=60",
+"https://www.mystore.in/s/62ea2c599d1398fa16dbae0a/66ad30e478cba30269d8557f/blk-guddy-1-.jpeg?size=500",
+"https://img-va.myshopline.com/image/store/1699586490596/derby-shoes-(3)-1_540x.jpg?w=500&h=500",
+"https://alderparlor.com/cdn/shop/files/DERBY_WINDSOR_2.webp?v=1786300238&width=500",
+"https://elevauomo.it/cdn/shop/files/Untitleddesign_7_ba3518fe-4582-46ff-8691-1dc8f02988bb.png?v=1781602834&width=500",
+"https://m.media-amazon.com/images/I/81stZqqNaL._AC_UY500_.jpg",
+"https://www.pngitem.com/pimgs/m/491-4916547_black-school-shoes-png-png-download-school-shoes.png?size=500",
+"https://bd-live-21.slatic.net/kf/Sca3ff6550fb642378297c51ea573bdcdi.jpg?size=500",
+"https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=600",
+"https://images.unsplash.com/photo-1533867617858-e7b97e060509?w=600",
+"https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=600",
+"https://images.unsplash.com/photo-1582897085656-c636d006a246?w=600",
+"https://images.unsplash.com/photo-1616406432452-07bc5938759d?w=600",
+"https://images.unsplash.com/photo-1638247025967-b4e38f787b76?w=600",
+"https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=400",
+"https://images.unsplash.com/photo-1533867617858-e7b97e060509?w=400",
+"https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=400",
+"https://images.unsplash.com/photo-1582897085656-c636d006a246?w=400"
 ];
-modelos.forEach((m,i)=>{
-  const foto = i % 2 === 0 ? "zapato-1.jpg" : "zapato-2.jpg";
-  zapatos.push([m[0], m[1], foto, m[2], m[3]]);
-});
+const nombresZapatos=[
+["Zapato Oxford Negro Piel - Trabajo",2199,30],["Zapato Derby Negro - Oficina",1999,25],["Zapato Oxford Negro Charol - Fiesta",2299,20],["Zapato Escolar Negro Piel - Escuela",1299,35],["Zapato Trabajo Negro - Profesional",1899,28],
+["Zapato Oxford Negro Mate - Vestir",2199,22],["Zapato Derby Negro - Profesional",1999,32],["Zapato Escolar Negro - Escuela",1399,40],["Zapato Trabajo Negro Industrial - Trabajo",1899,24],["Zapato Oxford Negro Brillante - Vestir",2299,26],
+["Zapato Mocasín Negro - Oficina",1799,30],["Zapato Derby Negro - Negocios",2099,27],["Zapato Oxford Negro - Boda",2599,15],["Zapato Escolar Negro - Secundaria",1299,38],["Zapato Trabajo Negro - Oficina",1999,21],
+["Zapato Oxford Negro - Graduación",2499,30],["Zapato Derby Negro - Entrevista",1899,20],["Zapato Escolar Negro - Prepa",1399,32],["Zapato Trabajo Negro - Seguridad",1999,25],["Zapato Oxford Negro - Formal",2199,29],
+["Zapato Oxford Negro - Clásico",2199,23],["Zapato Derby Negro - Elegante",1999,19],["Zapato Escolar Negro - Primaria",1199,42],["Zapato Trabajo Negro - Oficina Premium",2299,16],["Zapato Oxford Negro - Piel Genuina",2399,28],
+["Zapato Derby Negro - Confort",1899,31],["Zapato Escolar Negro - Uniforme",1299,33],["Zapato Trabajo Negro - Diario",1799,22],["Zapato Oxford Negro - Ceremonia",2599,17],["Zapato Derby Negro - Vestir Diario",1999,26],
+["Zapato Oxford Negro - Ejecutivo Plus",2499,20],["Zapato Escolar Negro - Colegio",1399,36],["Zapato Trabajo Negro - Empresa",2099,24],["Zapato Oxford Negro - Traje",2299,30],["Zapato Derby Negro - Pantalón Vestir",1999,18],
+["Zapato Oxford Negro - Oficina Deluxe",2599,14],["Zapato Escolar Negro - Bachillerato",1399,29],["Zapato Trabajo Negro - Jefe",2399,21],["Zapato Oxford Negro - Papá",1899,27],["Zapato Derby Negro - Elegante Plus",1799,25],
+["Zapato Oxford Negro - Hijo",1699,34],["Zapato Escolar Negro - Examen",1299,37],["Zapato Trabajo Negro - Reunión",2099,23],["Zapato Oxford Negro - Iglesia",2199,19],["Zapato Derby Negro - Cumpleaños",1999,28],
+["Zapato Oxford Negro - Edición Eduardo 1",2899,50],["Zapato Derby Negro - Edición Eduardo 2",2899,45],["Zapato Oxford Negro - Edición Eduardo 3",2899,40],["Zapato Escolar Negro - Edición Eduardo",1999,38],["Zapato Trabajo Negro - Edición Eduardo",2499,35]
+];
+const zapatos = nombresZapatos.map((z,i)=>[z[0],"Negro - Trabajo / Escuela",ZAPATOS_FOTOS[i],z[1],z[2]]);
 function pintar(lista,id){
   const grid=document.getElementById(id);
   lista.forEach(t=>{
     const final=Math.round(t[3]*(1-t[4]/100));
-    grid.innerHTML+=`<div class="card"><img src="${t[2]}"><h3>${t[0]}</h3><div class="color">${t[1]} - Hombre</div><div class="precio"><span class="antes">$${t[3]}</span><span class="ahora"> $${final}</span><span class="desc">-${t[4]}%</span></div><button>COMPRAR</button></div>`;
+    grid.innerHTML+=`<div class="card"><img src="${t[2]}" onerror="this.src='https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=500'"><h3>${t[0]}</h3><div class="color">${t[1]} - Hombre</div><div class="precio"><span class="antes">$${t[3]}</span><span class="ahora"> $${final}</span><span class="desc">-${t[4]}%</span></div><button>COMPRAR</button></div>`;
   });
 }
 document.getElementById('contador').textContent = tenis.length + ' tenis + ' + zapatos.length + ' zapatos = ' + (tenis.length+zapatos.length) + ' productos';
