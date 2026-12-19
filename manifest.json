@@ -1,23 +1,21 @@
 {
+  "id": "./",
   "name": "Eduardo",
   "short_name": "Eduardo",
+  "description": "Productos de belleza y satisfacción para el hombre",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "theme_color": "#111111",
+  "orientation": "portrait",
   "icons": [
     {
-      "src": "./icono-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icono-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
   ]
 }
+
