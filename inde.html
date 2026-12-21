@@ -1,1 +1,129 @@
-6
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>EDUARDO</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icono-512.png">
+<link rel="apple-touch-icon" href="icono-512.png">
+<meta name="theme-color" content="#000000">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:Arial;text-align:center}
+.topbar{display:flex;align-items:center;gap:6px;padding:10px;background:#000;border-bottom:1px solid #222;position:sticky;top:0;z-index:20}
+.icon-btn{background:#111;border:1px solid #333;color:#fff;width:40px;height:40px;border-radius:50%;font-size:18px;display:flex;align-items:center;justify-content:center;text-decoration:none;flex:0 0 auto;padding:0}
+.icon-btn svg{width:24px;height:24px;display:block}
+.e-icono{width:40px;height:40px;border-radius:11px;object-fit:cover;flex:0 0 auto;border:1px solid #8A00FF}
+.buscador-chiquito{width:92px;background:#111;border:1px solid #333;border-radius:12px;color:#fff;padding:10px 8px;font-size:13px;transition:width .3s}
+.buscador-chiquito:focus{width:150px;outline:1px solid #8A00FF}
+.logo{font-size:52px;font-weight:900;letter-spacing:4px;line-height:1;background:linear-gradient(90deg,#00CFFF,#8A00FF,#FF00AA,#00CFFF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;padding:18px 0 6px}
+.lema{color:#fff;font-size:15px;font-weight:bold;padding-bottom:4px}
+.sub{font-size:11px;letter-spacing:4px;color:#aaa;padding-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.card{background:#111;border:1px solid #222;border-radius:16px;padding:10px}
+.card img{width:100%;height:175px;object-fit:cover;border-radius:12px;background:#222;display:block}
+.nombre{font-size:13px;margin:8px 0 4px;min-height:32px}
+.precio{font-weight:900;font-size:17px}
+.antes{text-decoration:line-through;color:#888;font-size:13px}
+.desc{display:inline-block;background:linear-gradient(90deg,#00CFFF,#8A00FF,#FF00AA);color:#fff;padding:2px 9px;border-radius:20px;font-size:13px;font-weight:bold;margin-left:4px}
+button{background:linear-gradient(90deg,#00CFFF,#8A00FF,#FF00AA);color:#fff;border:none;padding:11px;width:100%;border-radius:25px;font-weight:900;margin-top:9px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:50;padding:16px;overflow:auto}
+.caja{background:#111;border:1px solid #333;border-radius:18px;padding:18px;max-width:380px;margin:20px auto;text-align:left}
+.caja input{width:100%;padding:10px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#000;color:#fff}
+footer{padding:20px;color:#666;font-size:12px}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <button class="icon-btn" onclick="alert('Menú EDUARDO\nInicio\nProductos\nOfertas')">☰</button>
+  <img class="e-icono" src="icono-512.png" alt="EDUARDO" onerror="this.style.display='none'">
+  <input class="buscador-chiquito" id="buscar" type="search" placeholder="🔍 Buscar" oninput="buscarProducto()">
+  <div style="flex:1"></div>
+  <button class="icon-btn" onclick="compartirApp()" title="Compartir app">⋮</button>
+  <a class="icon-btn" href="mailto:jesusmartinez1554t@gmail.com" title="jesusmartinez1554t@gmail.com">
+    <svg viewBox="0 0 24 24"><path fill="#EA4335" d="M3 5h3l6 4.5L18 5h3v14h-3V9l-6 4.5L6 9v10H3z"/></svg>
+  </a>
+  <a class="icon-btn" href="https://wa.me/528117227500" target="_blank" title="WhatsApp 81 1722 7500" style="background:#25D366;border-color:#25D366">
+    <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+  </a>
+  <button class="icon-btn" onclick="abrirPerfil()" title="Mi perfil">👤</button>
+</div>
+<header>
+  <div class="logo">EDUARDO</div>
+  <div class="lema">🚚 Envíos gratis a todo México</div>
+  <div class="sub">TIENDA OFICIAL • EDUARDO</div>
+</header>
+<button id="btnInstalar" style="display:none;max-width:300px;margin:10px auto">📲 INSTALAR APP EDUARDO</button>
+<div class="grid" id="grid"></div>
+<footer>© EDUARDO • Compra falsa • PWA descargable</footer>
+<div class="modal" id="modalPerfil">
+  <div class="caja">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <b style="font-size:20px">👤 Mi Perfil</b>
+      <button class="icon-btn" onclick="compartirPerfil()">⋮</button>
+    </div>
+    <img id="fotoPerfil" src="icono-512.png" style="width:100px;height:100px;border-radius:50%;object-fit:cover;display:block;margin:12px auto;border:3px solid #8A00FF">
+    <input type="file" id="subirFoto" accept="image/*">
+    <button onclick="guardarFoto()">GUARDAR FOTO</button>
+    <hr style="border-color:#333;margin:16px 0">
+    <label>Nombre completo</label><input id="pNombre" value="Jesus Eduardo Martinez">
+    <label>Edad</label><input id="pEdad" type="number" placeholder="Tu edad">
+    <label>Fecha de nacimiento</label><input id="pFecha" type="date">
+    <label>Correo electrónico</label><input id="pEmail" value="jesusmartinez1554t@gmail.com">
+    <label>Número de teléfono / WhatsApp</label><input id="pWhats" value="81 1722 7500">
+    <button onclick="guardarDatos()">GUARDAR DATOS</button>
+    <button onclick="cerrarPerfil()" style="background:#222">CERRAR</button>
+    <p id="guardado" style="color:#0f0;text-align:center"></p>
+  </div>
+</div>
+<script>
+let eventoInstalar;
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault(); eventoInstalar=e;
+  document.getElementById('btnInstalar').style.display='block';
+});
+document.getElementById('btnInstalar').onclick=async()=>{
+  if(!eventoInstalar){alert('Abre en Chrome y espera 10 segundos');return}
+  eventoInstalar.prompt();
+};
+const productos=[
+["Bolso Saint Laurent","bolso bolsa saint laurent",15999,30,"https://saint-laurent.dam.kering.com/m/720e8254ceec00ad/Medium-800332Y16PG1290_A.jpg?v=4"],
+["Camisa Hombre","camisa camiseta ropa",2499,20,"https://resources.sears.com.mx/medios-plazavip/fotos/productos_sears1/original/3184256.jpg?scale=500&qlty=75"],
+["Camiseta","camiseta camisa playera",999,15,"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-kn5Su5MMbeWXSOr0Jf8j-ikxLg4F-XK2LuIPake6cQ&s=10"],
+["Cinto Piel","cinto cinturon piel",1299,25,"https://m.media-amazon.com/images/I/71xuDcubD0L.jpg"],
+["Corbata","corbata elegante",799,10,"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDsHkFgefC_TA223oJdK8Xs0QHzV4sj_GSrFR-RqsC-A&s=10"],
+["Ego Gel Hombre","ego gel cabello",1599,40,"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkwQ0WqOixFmmueb1s9bU_JAieiAytDRkIFs0mHw9p0A&s=10"],
+["Colgate Pasta Dental","colgate pasta dental",899,20,"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyaoLGpq10UCa-CgnHMdGHhTg6YQYFsVLZlsFptnA3cQ&s=10"],
+["Champú","champu shampoo cabello",1199,30,"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSe7y3mVRFFoowSMXFywCZr3dZU_0eK-YHqWkWtlkJP-A&s=10"],
+["Perfume Hombre","perfume colonia",2999,35,"https://m.media-amazon.com/images/I/81rVNl1-O1L.jpg"],
+["Reloj de Bolsillo","reloj bolsillo",3499,50,"https://ichef.bbci.co.uk/ace/ws/640/amz/worldservice/live/assets/images/2015/02/20/150220095037_relojes_de_bolsillo_624x351_thinkstock.jpg.webp"],
+["Camisa Manga Larga","camisa camiseta",699,15,"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS84Zrl2Mma-2MHNSAlYqydsVP517xHTEvApgP2_o8YwQ&s=10"],
+["Pantalón Hombre","pantalon ropa",999,20,"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3N9jQGA1zM97ReboMwEdXLBieU0RGT2HdXLPP6TS-Kw&s=10"],
+["Tenis","tenis zapatos",1099,25,"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7aj-GdsuX3PBZeC3ZJ99TOHkV1zLaTz07Zakefu_Yog&s=10"],
+["Gorra","gorra cachucha",899,10,"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMGR3nRw9ZqDcKkEFhRn23bdcBmtudXLvnDZ3f9mNFsQ&s=10"],
+["PC HP 3500 Pro","pc computadora hp",8999,30,"https://pconemexico.com.mx/cdn/shop/files/Hp3500ProCorei53raMT.png?v=1782163975"],
+["Audífonos","audifonos musica",1299,20,"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVwuagTed220rtJlIKaNxZ0aQ1zDyUR2gaCOq5XRsMuQ&s=10"],
+["Mochila","mochila bolsa",799,15,"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFKssEPvcHs6YALFzHzuG6CE-XfGeyi1GMZR2JRyggvQ&s=10"],
+["Gafas de Sol","gafas lentes sol",1199,40,"https://img.magnific.com/vector-gratis/gafas-sol-estilo-glifo_78370-6904.jpg?semt=ais_hybrid&w=740&q=80"],
+["Cinto Negro","cinto cinturon negro",999,25,"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTurGOmYhL-V4nPGkU6NBRfcSuKyUz-v0EyiyT3q_wKZvwbbtVHAVHxqm-2&s=10"],
+["Cuaderno Office Depot","cuaderno oficina",1499,20,"https://www.officedepot.com.mx/medias/58783.jpg-1200ftw?context=bWFzdGVyfHJvb3R8MzYzMTAwfGltYWdlL2pwZWd8YURjM0wyaG1OUzg1TnpnNU56QTBNalF4TVRneUxtcHdad3w3ZGJiMDZkMzEwYjMzZDgxNjg4MTQ4MDkwMDZkN2ZjYmNiMjI4MmVjMTJhNjNiYmUwNWQxOTA1YjY0YjY0MjA2"],
+["Producto Walmart","walmart tienda",899,30,"https://i5-mx.walmartimages.com/asr/93db0944-495c-4089-bb26-ae7bc3d4fe70.2e492d51b56bf315d6111c296e3b4088.png?odnHeight=612&odnWidth=612&odnBg=FFFFFF&format=avif"],
+["Camiseta Blanca","camiseta camisa blanca",1099,15,"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRx-rcq8Uczctr4nnql8As2uudjKqLzVP7VLPUWMWtZw&s=10"],
+["Chaqueta Mercado Libre","chaqueta chamarra",1899,35,"https://http2.mlstatic.com/D_NQ_NP_852780-MLM112127431142_062026-O.webp"],
+["Corbata Azul","corbata azul",799,10,"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2fwNbx4DeOYkGvMZuxbINOuvaFtlbUsgibcd_iva1zA&s=10"],
+["Ego Gel Negro","ego gel negro",999,20,"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBcPqzOpqiM_DJHEJISNjK0fUyzyLk08kcetJK-zNiSw&s=10"],
+["Colgate Total","colgate pasta",1199,30,"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQu9IkkfFuol8xWf-UzjCSqoNf0HBSeCMF3Q4OvJkUG3g&s=10"],
+["Pasta Dental","pasta colgate dental",899,25,"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQt_lXBuEm-n67GHOOMQBX9IF0aSk9opnooctnOQEcXBQ&s=10"],
+["Medicina Farmacia","medicina farmacia",299,15,"https://production-media.fahorro.com/media/catalog/product/7/5/7506267917783_1.png?optimize=medium&bg-color=255,255,255&fit=bounds&height=144&width=144&canvas=144:144&format=jpeg"],
+["Champú Anticaspa","champu shampoo caspa",999,20,"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6wuNJVCM4sREa5CepqaOCavP2VVIdVkxSWTK9c9xm3g&s=10"],
+["Camisa Cuadros","camisa camiseta cuadros",1299,30,"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJ5LfPdkET06GgcJ87zefNt4xjcDN8WExbrebva13FCQ&s=10"],
+["Chaqueta Hombre Capucha","chaqueta chamarra capucha",1599,40,"https://http2.mlstatic.com/D_NQ_NP_789621-MLM120547893062_112026-O-chaquetas-hombre-de-moda-caliente-suelto-con-capucha-de-algo.webp"],
+["Chamarra Piel PU","chamarra chaqueta piel",2199,35,"https://http2.mlstatic.com/D_NQ_NP_886910-CBT80966802243_112024-O-chamarra-hombre-de-piel-pu-2-en-1-con-capucha-y-cremallera.webp"],
+["Reloj Hombre","reloj hombre",1799,25,"https://m.media-amazon.com/images/I/81z6ci4RA1L._AC_UF350,350_QL80_.jpg"],
+["Cinto Café","cinto cinturon cafe",899,20,"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAeLtCFjnwAqqvxlkxYe32U-B5QZ2Kp5T0RWWEgpwuBA&s=10"],
+["Corbata Roja","corbata roja",1099,15,"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9dAdKuy932ObcRuV7V2IJWAuSBFShu1ZT2ZpeyiGKxA&s=10"],
+["Edredón Duvet","edredon cobija cama",2499,40,"https://domingo-shop.com/cdn/shop/files/Insertosdeduvetfondoblanco_c4af2c61-0098-4899-8df1-5d5c8c8f74a6.jpg?v=1743703962"],
+["Cobija Individual","cobija edredon",799,30,"https://jopco.net/wp-content/uploads/2023/08/HD-COBIJA-IND-623x623.jpg"],
+["Producto ClaroShop","claroshop tienda",1199,20,"https://resources.claroshop.com/medios-plazavip/t1/171686174654jpg"],
+  
