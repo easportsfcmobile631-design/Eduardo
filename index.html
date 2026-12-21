@@ -51,7 +51,18 @@ footer{padding:20px;color:#666;font-size:12px}
   <div class="lema">🚚 Envíos gratis a todo México</div>
   <div class="sub">TIENDA OFICIAL • EDUARDO</div>
 </header>
-
+<button id="btnInstalar" style="display:none;max-width:300px;margin:10px auto">📲 INSTALAR APP EDUARDO</button>
+<script>
+let eventoInstalar;
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault(); eventoInstalar=e;
+  document.getElementById('btnInstalar').style.display='block';
+});
+document.getElementById('btnInstalar').onclick=async()=>{
+  if(!eventoInstalar){alert('Abre en Chrome y espera 10 segundos');return}
+  eventoInstalar.prompt();
+};
+</script>
 <div class="grid" id="grid"></div>
 <footer>© EDUARDO • Compra falsa • PWA descargable</footer>
 
